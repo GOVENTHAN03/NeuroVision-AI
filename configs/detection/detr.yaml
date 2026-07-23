@@ -1,0 +1,7 @@
+# DETR — Facebook DETR (default/cheapest detector)
+# Source: github.com/facebookresearch/detr or HuggingFace Hub
+_target_: medical_ai.detection.wrappers.detr_wrapper.DETRWrapper
+checkpoint: "facebook/detr-resnet-50"
+source: huggingface
+num_classes: 14
+confidence_threshold: 0.25

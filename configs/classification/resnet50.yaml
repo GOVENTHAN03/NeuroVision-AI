@@ -1,0 +1,7 @@
+# ResNet50 Classifier (default/cheapest)
+_target_: medical_ai.classification.classification_head.ClassificationHead
+backbone: "resnet50"
+source: timm
+num_classes: 14
+pretrained: true
+dropout: 0.3

@@ -1,0 +1,8 @@
+# EfficientNetV2 Medium — via timm
+# Source: pip install timm
+_target_: medical_ai.foundation_models.encoders.timm_encoder.TimmEncoder
+checkpoint: "efficientnetv2_m"
+source: timm
+freeze_backbone: false
+in_channels: 3
+pretrained: true

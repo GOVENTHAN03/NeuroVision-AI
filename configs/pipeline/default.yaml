@@ -1,0 +1,29 @@
+# Default imaging pipeline — 15 stages
+defaults:
+  - _self_
+
+pipeline:
+  name: "imaging_default"
+  stages:
+    - validate
+    - quality_check
+    - modality_classify
+    - bodypart_classify
+    - preprocess
+    - localize
+    - segment
+    - extract_features
+    - detect_abnormality
+    - classify_disease
+    - localize_lesion
+    - measure
+    - calibrate
+    - explain
+    - report
+
+  # Stage-level settings
+  confidence_threshold: 0.5          # Below this → inconclusive state
+  abstain_on_low_confidence: true
+  tta_enabled: true                   # Test-time augmentation at inference
+  uncertainty_method: "mc_dropout"   # mc_dropout | deep_ensemble
+  mc_dropout_samples: 20

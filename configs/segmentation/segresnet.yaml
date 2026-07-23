@@ -1,0 +1,8 @@
+# SegResNet — MONAI monai.networks.nets.SegResNet
+_target_: medical_ai.segmentation.wrappers.segresnet_wrapper.SegResNetWrapper
+checkpoint: null
+source: monai
+spatial_dims: 3
+in_channels: 1
+out_channels: 2
+init_filters: 16

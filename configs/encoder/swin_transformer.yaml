@@ -1,0 +1,8 @@
+# Swin Transformer Base — via timm
+# Source: pip install timm
+_target_: medical_ai.foundation_models.encoders.timm_encoder.TimmEncoder
+checkpoint: "swin_base_patch4_window7_224"
+source: timm
+freeze_backbone: false
+in_channels: 3
+pretrained: true

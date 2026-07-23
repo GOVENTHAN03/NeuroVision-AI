@@ -1,0 +1,11 @@
+# GroundingDINO — Open-vocabulary detection
+# Source: github.com/IDEA-Research/GroundingDINO
+# NOTE: Gated behind enabled flag — requires groundingdino_swint_ogc.pth checkpoint
+# Will raise RuntimeError if enabled=true and checkpoint is null/missing
+_target_: medical_ai.detection.wrappers.grounding_dino_wrapper.GroundingDINOWrapper
+checkpoint: null  # Path to groundingdino_swint_ogc.pth
+config_file: null  # Path to GroundingDINO_SwinT_OGC.py config
+source: local
+enabled: false
+confidence_threshold: 0.35
+text_threshold: 0.25

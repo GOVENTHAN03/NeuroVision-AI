@@ -1,0 +1,8 @@
+# DenseNet121 — via timm or torchvision
+# Source: pip install timm
+_target_: medical_ai.foundation_models.encoders.timm_encoder.TimmEncoder
+checkpoint: "densenet121"
+source: timm
+freeze_backbone: false
+in_channels: 3
+pretrained: true

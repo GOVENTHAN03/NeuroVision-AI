@@ -1,0 +1,6 @@
+architecture: "resnet50"
+pretrained: true
+in_channels: 1
+num_classes: 14 # E.g., for ChestX-ray14
+dropout: 0.1
+kwargs: {}

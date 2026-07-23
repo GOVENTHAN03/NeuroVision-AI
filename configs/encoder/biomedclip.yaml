@@ -1,0 +1,9 @@
+# BiomedCLIP: ViT-B/16 + PubMedBERT contrastive model
+# Source: HuggingFace Hub via open_clip  
+# License: Research-only per model card — any deployed use case is out of scope
+_target_: medical_ai.foundation_models.encoders.hf_encoder.HuggingFaceEncoder
+checkpoint: "microsoft/BiomedCLIP-PubMedBERT_256-vit_base_patch16_224"
+source: huggingface
+freeze_backbone: false
+in_channels: 3
+pretrained: true

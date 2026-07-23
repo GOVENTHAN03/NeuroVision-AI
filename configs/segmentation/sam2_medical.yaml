@@ -1,0 +1,8 @@
+# SAM2 Medical — 3D/video temporal medical segmentation
+# Source: github.com/bowang-lab/MedSAM2
+# Extends SAM2 for volumetric and temporal medical data (same lab as MedSAM)
+_target_: medical_ai.segmentation.wrappers.sam2_medical_wrapper.SAM2MedicalWrapper
+checkpoint: null  # Path to SAM2 Medical checkpoint
+source: local
+model_type: "sam2_hiera_base_plus"
+freeze_encoder: true

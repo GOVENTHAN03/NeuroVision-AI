@@ -1,0 +1,8 @@
+# ViT Base Patch16 224 — via timm
+# Source: pip install timm
+_target_: medical_ai.foundation_models.encoders.timm_encoder.TimmEncoder
+checkpoint: "vit_base_patch16_224"
+source: timm
+freeze_backbone: false
+in_channels: 3
+pretrained: true

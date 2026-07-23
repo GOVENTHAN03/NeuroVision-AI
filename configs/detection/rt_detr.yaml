@@ -1,0 +1,8 @@
+# RT-DETR — Real-time Detection Transformer (Baidu)
+# Source: pip install ultralytics (Ultralytics ships a ready-to-train wrapper)
+_target_: medical_ai.detection.wrappers.rtdetr_wrapper.RTDETRWrapper
+checkpoint: "rtdetr-l.pt"
+source: ultralytics
+num_classes: 14
+confidence_threshold: 0.25
+iou_threshold: 0.7

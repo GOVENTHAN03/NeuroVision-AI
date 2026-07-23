@@ -1,0 +1,9 @@
+# Attention UNet — MONAI monai.networks.nets.AttentionUnet
+_target_: medical_ai.segmentation.wrappers.attention_unet_wrapper.AttentionUNetWrapper
+checkpoint: null
+source: monai
+spatial_dims: 3
+in_channels: 1
+out_channels: 2
+channels: [16, 32, 64, 128, 256]
+strides: [2, 2, 2, 2]

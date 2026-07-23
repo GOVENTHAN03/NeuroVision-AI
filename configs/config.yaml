@@ -1,0 +1,17 @@
+# NeuroVision AI — Master Hydra Config
+# Override any group at the CLI: python train.py encoder=biomedclip segmentation=medsam
+
+defaults:
+  - encoder: resnet50
+  - segmentation: unet
+  - detection: detr
+  - classification: resnet50
+  - signal_encoder: resnet1d
+  - data: default
+  - training: default
+  - pipeline: default
+  - _self_
+
+project_name: "NeuroVisionAI"
+seed: 42
+output_dir: "./outputs"

@@ -1,0 +1,8 @@
+# ResNet50 — via timm (default/cheapest encoder)
+# Source: pip install timm
+_target_: medical_ai.foundation_models.encoders.timm_encoder.TimmEncoder
+checkpoint: "resnet50"
+source: timm
+freeze_backbone: false
+in_channels: 3
+pretrained: true

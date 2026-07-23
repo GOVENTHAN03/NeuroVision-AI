@@ -1,0 +1,9 @@
+# RAD-DINO: DINOv2-based ViT pretrained on chest X-rays
+# Source: HuggingFace Hub microsoft/rad-dino
+# License: Research-only per model card — not for clinical deployment
+_target_: medical_ai.foundation_models.encoders.hf_encoder.HuggingFaceEncoder
+checkpoint: "microsoft/rad-dino"
+source: huggingface
+freeze_backbone: false
+in_channels: 3
+pretrained: true

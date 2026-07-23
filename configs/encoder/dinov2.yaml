@@ -1,0 +1,9 @@
+# DINOv2: Facebook DINOv2 ViT-Base
+# Source: HuggingFace Hub facebook/dinov2-base
+# Note: Use released checkpoints only — pretraining from scratch requires multi-node scale
+_target_: medical_ai.foundation_models.encoders.hf_encoder.HuggingFaceEncoder
+checkpoint: "facebook/dinov2-base"
+source: huggingface
+freeze_backbone: false
+in_channels: 3
+pretrained: true

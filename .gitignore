@@ -1,0 +1,13 @@
+__pycache__
+.pytest_cache
+*.py[cod]
+*.pyo
+*.pyd
+.venv
+venv
+env
+.env
+logs
+*.log
+weights/saved_models/*
+saved_models/*

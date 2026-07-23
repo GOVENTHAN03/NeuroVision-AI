@@ -1,0 +1,10 @@
+# nnU-Net v2 — Self-configuring medical segmentation
+# Source: github.com/MIC-DKFZ/nnUNet
+# Note: pip install nnunetv2 — self-configures architecture from dataset fingerprint
+# Recommended: >=10GB VRAM (RTX 2080 Ti / 3080 / 3090 / 4080 / 4090)
+_target_: medical_ai.segmentation.wrappers.nnunet_wrapper.NNUNetWrapper
+checkpoint: null  # Set to trained nnUNet model folder path or null to self-configure
+source: nnunet
+task_name: "Dataset001_BraTS"
+configuration: "3d_fullres"
+fold: 0

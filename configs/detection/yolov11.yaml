@@ -1,0 +1,8 @@
+# YOLOv11 — Ultralytics YOLO11
+# Source: pip install ultralytics
+_target_: medical_ai.detection.wrappers.yolov11_wrapper.YOLOv11Wrapper
+checkpoint: "yolo11l.pt"
+source: ultralytics
+num_classes: 14
+confidence_threshold: 0.25
+iou_threshold: 0.7

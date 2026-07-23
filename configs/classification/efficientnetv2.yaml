@@ -1,0 +1,7 @@
+# EfficientNetV2 Classifier
+_target_: medical_ai.classification.classification_head.ClassificationHead
+backbone: "efficientnetv2_m"
+source: timm
+num_classes: 14
+pretrained: true
+dropout: 0.3

@@ -1,0 +1,9 @@
+# MedSAM — Box-prompted segmentation
+# Source: github.com/bowang-lab/MedSAM
+# Recipe: Fine-tune mask decoder only, keep ViT image encoder frozen
+# Requires: 12GB VRAM minimum (24GB comfortable)
+_target_: medical_ai.segmentation.wrappers.medsam_wrapper.MedSAMWrapper
+checkpoint: null  # Path to medsam_vit_b.pth — download from bowang-lab/MedSAM
+source: local
+freeze_encoder: true
+model_type: "vit_b"

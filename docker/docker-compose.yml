@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  neurovision_backend:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile
+    container_name: neurovision_ai_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - CUDA_VISIBLE_DEVICES=0
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../logs:/app/logs
+      - ../saved_models:/app/saved_models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

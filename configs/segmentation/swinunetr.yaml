@@ -1,0 +1,11 @@
+# SwinUNETR — MONAI Bundle (BTCV Segmentation)
+# Source: monai.bundle.download --name swin_unetr_btcv_segmentation
+# Note: Trained on >=32GB GPUs — reduce patch_size or use mixed precision on smaller hardware
+_target_: medical_ai.segmentation.wrappers.swinunetr_wrapper.SwinUNETRWrapper
+checkpoint: "swin_unetr_btcv_segmentation"
+source: monai_bundle
+img_size: [96, 96, 96]
+in_channels: 1
+out_channels: 14
+feature_size: 48
+use_checkpoint: true
