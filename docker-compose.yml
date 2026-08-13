@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  neurovision-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: neurovision-ai-server
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      # Optional: Add Twilio credentials for WhatsApp integration here
+      # - TWILIO_ACCOUNT_SID=your_account_sid
+      # - TWILIO_AUTH_TOKEN=your_auth_token
+      # - TWILIO_WHATSAPP_NUMBER=whatsapp:+14155238886
+    volumes:
+      # Map the SQLite database to the host machine to ensure persistence across container restarts
+      - ./medical_ai/database:/app/medical_ai/database
+      # Map the weights directory so you can update model checkpoints without rebuilding the image
+      - ./weights:/app/weights

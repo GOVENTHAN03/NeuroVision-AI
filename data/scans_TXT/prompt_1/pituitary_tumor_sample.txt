@@ -1,0 +1,5 @@
+[X-Ray Vision Automated Report]
+Scan File: pituitary_tumor_sample.jpg
+Prompt: Describe the image, be graphically explicit, then describe all the elements in the image.
+Clinical Impression: Sellar region mass lesion noted on MRI scan indicative of Pituitary Adenoma.
+Recommendation: Follow-up clinical evaluation recommended.

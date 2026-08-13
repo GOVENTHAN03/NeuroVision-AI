@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>NeuroVision Clinical Report</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 40px; color: #333; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #2563eb; padding-bottom: 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #2563eb; }
+        .disclaimer-box { background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 15px; margin: 20px 0; font-size: 14px; font-weight: bold; color: #991b1b; }
+        .section-title { color: #1e40af; margin-top: 30px; border-bottom: 1px solid #e5e7eb; padding-bottom: 5px; }
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        .label { font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+        .value { font-size: 16px; font-weight: 500; margin-top: 4px; }
+        .diagnosis-box { background-color: #f0fdf4; border: 1px solid #bbf7d0; padding: 20px; border-radius: 8px; margin-top: 30px; }
+        .signature { margin-top: 60px; border-top: 1px solid #ccc; width: 300px; padding-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">NeuroVision AI</div>
+        <div style="text-align: right;">
+            <div>Report Date: {{ generated_date }}</div>
+            <div>Study ID: {{ study_id }}</div>
+        </div>
+    </div>
+
+    <!-- MANDATORY CLINICAL DISCLAIMER -->
+    <div class="disclaimer-box">
+        ⚠ CLINICAL DECISION SUPPORT NOTICE
+        <p style="margin-top: 5px; font-weight: normal;">
+            {{ disclaimer }}
+        </p>
+    </div>
+
+    <div class="section-title">Patient Information</div>
+    <div class="data-grid">
+        <div>
+            <div class="label">Patient ID</div>
+            <div class="value">{{ patient_id }}</div>
+        </div>
+        <div>
+            <div class="label">Study Date</div>
+            <div class="value">{{ study_date }}</div>
+        </div>
+    </div>
+
+    <div class="section-title">AI Analysis Findings</div>
+    <div class="data-grid">
+        <div>
+            <div class="label">Detected Anomaly</div>
+            <div class="value">{{ possible_finding }}</div>
+        </div>
+        <div>
+            <div class="label">AI Confidence</div>
+            <div class="value">{{ "%.1f"|format(confidence * 100) }}% ({{ confidence_tier|title }} Tier)</div>
+        </div>
+        <div>
+            <div class="label">Model Used</div>
+            <div class="value">{{ model_used }}</div>
+        </div>
+        <div>
+            <div class="label">AI Recommendation</div>
+            <div class="value">{{ ai_recommendation }}</div>
+        </div>
+    </div>
+
+    <div class="diagnosis-box">
+        <div style="font-size: 18px; font-weight: bold; color: #166534; margin-bottom: 10px;">Final Clinical Diagnosis</div>
+        <div>{{ final_diagnosis }}</div>
+        
+        {% if doctor_notes %}
+        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #bbf7d0;">
+            <div class="label">Clinical Notes</div>
+            <div class="value" style="font-size: 14px; font-weight: normal;">{{ doctor_notes }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="signature">
+        <div>Electronically signed by</div>
+        <div style="font-weight: bold; margin-top: 5px;">Dr. {{ doctor_name }}</div>
+        <div style="font-size: 12px; color: #666;">License: {{ license_number }}</div>
+    </div>
+</body>
+</html>

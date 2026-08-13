@@ -1,0 +1,13 @@
+# NeuroVision AI - Confidence Tiering Configuration
+# These thresholds define the clinical safety gating for AI suggestions.
+
+# > 95%: High confidence suggestion.
+high_confidence: 0.95
+
+# 80-95%: Medium confidence suggestion.
+medium_confidence: 0.80
+
+# 70-80%: Low confidence.
+low_confidence: 0.70
+
+# < 70%: "Inconclusive. Radiologist review required."

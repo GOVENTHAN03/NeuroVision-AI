@@ -1,0 +1,24 @@
+model:
+  name: "ported_kaggle_cnn"
+  pretrained: true
+  num_classes: 4
+  input_size: 224
+
+training:
+  epochs: 30
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: "adam"
+  early_stopping_patience: 5
+
+data:
+  dataset_path: "../../../../data/kaggle_brain_mri"
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  augmentation: true
+
+output:
+  checkpoint_dir: "../../../weights/saved_models"
+  checkpoint_name: "ResNet50V2_model.h5"
+  save_best_only: true

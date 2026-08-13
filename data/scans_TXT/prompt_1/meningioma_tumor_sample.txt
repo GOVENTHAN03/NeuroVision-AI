@@ -1,0 +1,5 @@
+[X-Ray Vision Automated Report]
+Scan File: meningioma_tumor_sample.jpg
+Prompt: Describe the image, be graphically explicit, then describe all the elements in the image.
+Clinical Impression: Brain MRI scan showing dural-based extra-axial lesion consistent with Meningioma.
+Recommendation: Follow-up clinical evaluation recommended.

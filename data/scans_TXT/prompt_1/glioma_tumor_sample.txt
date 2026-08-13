@@ -1,0 +1,5 @@
+[X-Ray Vision Automated Report]
+Scan File: glioma_tumor_sample.jpg
+Prompt: Describe the image, be graphically explicit, then describe all the elements in the image.
+Clinical Impression: Brain MRI scan exhibiting hyperintense glial mass in cerebral hemisphere consistent with Glioma.
+Recommendation: Follow-up clinical evaluation recommended.

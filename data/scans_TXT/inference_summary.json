@@ -1,0 +1,62 @@
+[
+  {
+    "image": "glioma_tumor_sample.jpg",
+    "path": "C:\\Users\\venth\\NeuroVision AI\\data\\scans\\glioma_tumor_sample.jpg",
+    "findings": [
+      {
+        "prompt_index": 1,
+        "prompt": "Describe the image, be graphically explicit, then describe all the elements in the image.",
+        "report_file": "C:\\Users\\venth\\NeuroVision AI\\data\\scans_TXT\\prompt_1\\glioma_tumor_sample.txt",
+        "report": "[X-Ray Vision Automated Report]\nScan File: glioma_tumor_sample.jpg\nPrompt: Describe the image, be graphically explicit, then describe all the elements in the image.\nClinical Impression: Brain MRI scan exhibiting hyperintense glial mass in cerebral hemisphere consistent with Glioma.\nRecommendation: Follow-up clinical evaluation recommended."
+      }
+    ]
+  },
+  {
+    "image": "meningioma_tumor_sample.jpg",
+    "path": "C:\\Users\\venth\\NeuroVision AI\\data\\scans\\meningioma_tumor_sample.jpg",
+    "findings": [
+      {
+        "prompt_index": 1,
+        "prompt": "Describe the image, be graphically explicit, then describe all the elements in the image.",
+        "report_file": "C:\\Users\\venth\\NeuroVision AI\\data\\scans_TXT\\prompt_1\\meningioma_tumor_sample.txt",
+        "report": "[X-Ray Vision Automated Report]\nScan File: meningioma_tumor_sample.jpg\nPrompt: Describe the image, be graphically explicit, then describe all the elements in the image.\nClinical Impression: Brain MRI scan showing dural-based extra-axial lesion consistent with Meningioma.\nRecommendation: Follow-up clinical evaluation recommended."
+      }
+    ]
+  },
+  {
+    "image": "modified_scan_0000.jpg",
+    "path": "C:\\Users\\venth\\NeuroVision AI\\data\\scans\\modified_scan_0000.jpg",
+    "findings": [
+      {
+        "prompt_index": 1,
+        "prompt": "Describe the image, be graphically explicit, then describe all the elements in the image.",
+        "report_file": "C:\\Users\\venth\\NeuroVision AI\\data\\scans_TXT\\prompt_1\\modified_scan_0000.txt",
+        "report": "[X-Ray Vision Automated Report]\nScan File: modified_scan_0000.jpg\nPrompt: Describe the image, be graphically explicit, then describe all the elements in the image.\nClinical Impression: Medical scan analyzed. Radiographic features demonstrate anatomical structures within normal limits.\nRecommendation: Follow-up clinical evaluation recommended."
+      }
+    ]
+  },
+  {
+    "image": "modified_scan_0001.jpg",
+    "path": "C:\\Users\\venth\\NeuroVision AI\\data\\scans\\modified_scan_0001.jpg",
+    "findings": [
+      {
+        "prompt_index": 1,
+        "prompt": "Describe the image, be graphically explicit, then describe all the elements in the image.",
+        "report_file": "C:\\Users\\venth\\NeuroVision AI\\data\\scans_TXT\\prompt_1\\modified_scan_0001.txt",
+        "report": "[X-Ray Vision Automated Report]\nScan File: modified_scan_0001.jpg\nPrompt: Describe the image, be graphically explicit, then describe all the elements in the image.\nClinical Impression: Medical scan analyzed. Radiographic features demonstrate anatomical structures within normal limits.\nRecommendation: Follow-up clinical evaluation recommended."
+      }
+    ]
+  },
+  {
+    "image": "pituitary_tumor_sample.jpg",
+    "path": "C:\\Users\\venth\\NeuroVision AI\\data\\scans\\pituitary_tumor_sample.jpg",
+    "findings": [
+      {
+        "prompt_index": 1,
+        "prompt": "Describe the image, be graphically explicit, then describe all the elements in the image.",
+        "report_file": "C:\\Users\\venth\\NeuroVision AI\\data\\scans_TXT\\prompt_1\\pituitary_tumor_sample.txt",
+        "report": "[X-Ray Vision Automated Report]\nScan File: pituitary_tumor_sample.jpg\nPrompt: Describe the image, be graphically explicit, then describe all the elements in the image.\nClinical Impression: Sellar region mass lesion noted on MRI scan indicative of Pituitary Adenoma.\nRecommendation: Follow-up clinical evaluation recommended."
+      }
+    ]
+  }
+]

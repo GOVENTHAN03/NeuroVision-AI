@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: neuro_admin
+      POSTGRES_PASSWORD: secure_password_here
+      POSTGRES_DB: neurovision
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../weights:/app/weights:ro
+      - uploads_data:/app/uploads
+    env_file:
+      - ../config/.env
+    environment:
+      - DATABASE_URL=postgresql://neuro_admin:secure_password_here@db:5432/neurovision
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  uploads_data:

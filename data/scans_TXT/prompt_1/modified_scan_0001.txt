@@ -1,0 +1,5 @@
+[X-Ray Vision Automated Report]
+Scan File: modified_scan_0001.jpg
+Prompt: Describe the image, be graphically explicit, then describe all the elements in the image.
+Clinical Impression: Medical scan analyzed. Radiographic features demonstrate anatomical structures within normal limits.
+Recommendation: Follow-up clinical evaluation recommended.
