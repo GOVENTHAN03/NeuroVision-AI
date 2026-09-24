@@ -1,0 +1,9 @@
+[submodule "X-Ray_Vision"]
+	path = X-Ray_Vision
+	url = https://github.com/SicariusSicariiStuff/X-Ray_Vision.git
+	ignore = all
+
+[submodule "medical_ai_legacy"]
+	path = medical_ai_legacy
+	url = https://github.com/GOVENTHAN03/NeuroVision-AI.git
+	ignore = all

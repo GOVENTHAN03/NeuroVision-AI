@@ -11,6 +11,8 @@ from backend.app.db.session import get_db
 from backend.app.core.security import get_current_doctor
 from backend.app.models.doctor import Doctor
 
+from medical_ai.preprocessing.patient_validator import validate_patient_identifier
+
 router = APIRouter(prefix="/studies", tags=["studies"])
 
 
@@ -23,9 +25,17 @@ async def create_study(
     current_doctor: Doctor = Depends(get_current_doctor)
 ):
     """Upload a new medical scan and create a study record."""
+    is_valid, clean_id, reason = validate_patient_identifier(patient_code, file.filename)
+    if not is_valid:
+        from fastapi import HTTPException
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail={"error": "INVALID_PATIENT_IDENTIFIER", "reason": reason}
+        )
     service = StudyService(db)
-    data = StudyCreate(patient_code=patient_code, modality=modality)
+    data = StudyCreate(patient_code=clean_id, modality=modality)
     return await service.create_study(current_doctor, data, file)
+
 
 
 @router.get("", response_model=StudyListResponse)

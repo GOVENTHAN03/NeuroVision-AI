@@ -39,22 +39,48 @@ class ReportService:
         if not analysis:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Study has not been analyzed yet")
 
-        # Mandatory disclaimer per requirements
-        disclaimer = "This AI output is intended only as a clinical decision support recommendation and must not be considered a confirmed medical diagnosis."
+        # Parse raw probabilities to check for rejection / plausibility flags
+        raw_prob_dict = {}
+        try:
+            if analysis.raw_probabilities:
+                raw_prob_dict = json.loads(analysis.raw_probabilities)
+        except Exception:
+            pass
+
+        is_rejected = raw_prob_dict.get("rejected", False) or analysis.predicted_class == "REJECTED_INVALID_INPUT"
+        is_safe_abstention = raw_prob_dict.get("safe_abstention", False) or "ABSTENTION" in str(analysis.predicted_class).upper()
+
+        patient_code = patient.patient_code if patient else "UNKNOWN — NOT PROVIDED"
+        is_unlinked_patient = "UNKNOWN" in patient_code.upper()
+
+        if is_rejected or is_safe_abstention:
+            disclaimer = "⚠️ INCONCLUSIVE / NOT FOR CLINICAL USE: This scan failed automated quality, safety, or plausibility checks. Manual radiologist review is mandatory."
+            recommendation = "INCONCLUSIVE / NOT FOR CLINICAL USE — SAFE ABSTENTION TRIGGERED: Manual Radiologist Review Mandatory."
+            finding_text = f"INCONCLUSIVE [{analysis.predicted_class}]"
+        elif is_unlinked_patient:
+            disclaimer = "⚠ No patient identifier was provided. This report cannot be linked to a patient record and must not be used for clinical decision-making."
+            recommendation = "Radiologist review required. Unlinked scan — mandatory patient verification needed."
+            finding_text = analysis.predicted_class
+        else:
+            disclaimer = "This AI output is intended only as a clinical decision support recommendation and must not be considered a confirmed medical diagnosis."
+            recommendation = "Radiologist review required." if analysis.confidence_tier in ["low", "inconclusive"] else "High confidence finding, review recommended."
+            finding_text = analysis.predicted_class
 
         content = ReportContent(
-            patient_id=patient.patient_code if patient else "UNKNOWN",
+            patient_id=patient_code,
             study_date=study.upload_date.strftime("%Y-%m-%d"),
             model_used=f"{analysis.model_name} ({analysis.model_version})",
-            possible_finding=analysis.predicted_class,
+            possible_finding=finding_text,
             confidence=analysis.confidence_score,
             confidence_tier=analysis.confidence_tier,
-            ai_recommendation="Radiologist review required." if analysis.confidence_tier in ["low", "inconclusive"] else "High confidence finding, review recommended.",
+            ai_recommendation=recommendation,
             doctor_notes=review.doctor_notes if review else None,
             final_diagnosis=review.final_diagnosis if review else None,
             disclaimer=disclaimer
         )
         return content
+
+
 
     def generate_pdf(self, study_id: int) -> Report:
         study = self.study_repo.get_by_id(study_id)

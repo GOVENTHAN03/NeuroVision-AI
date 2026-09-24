@@ -35,6 +35,7 @@ neurovision.db
 *.bin
 *.pth
 *.pt
+*.ckpt
 *.onnx
 *.zip
 ResNet50V2_model.h5
@@ -46,14 +47,25 @@ outputs/
 temp/
 tmp/
 *.tmp
+tsconfig.tsbuildinfo
 
-# OS & IDE
+# OS, IDE & AI Tools
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
 *.swo
+.kilo/
+.claude/
+
+# External reference repositories (integrated in medical_ai/models)
+3D-R2N2-PyTorch/
+Instant3DCodes/
+nnUNet/
+pytorch-3dunet/
+pytorch-3dunet-legacy/
+transfusion-pytorch/
 
 # Environment Variables
 .env

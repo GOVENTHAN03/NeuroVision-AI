@@ -5,8 +5,16 @@ from PIL import Image
 from tensorflow.keras.models import load_model
 from tensorflow.keras.applications.resnet_v2 import preprocess_input
 
+import os
+
 # Load the trained model
-model = load_model('model/ResNet50V2_model.h5')
+model_path = 'model/ResNet50V2_model.h5'
+if not os.path.exists(model_path):
+    fallback_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'ResNet50V2_model.h5'))
+    if os.path.exists(fallback_path):
+        model_path = fallback_path
+
+model = load_model(model_path)
 
 # Define the class names in the order as per the training generator
 class_names = ['glioma_tumor', 'meningioma_tumor', 'normal', 'pituitary_tumor']
@@ -31,7 +39,7 @@ uploaded_file = st.file_uploader("Choose an MRI image...", type=["jpg", "png", "
 if uploaded_file is not None:
     # Display the image
     image = Image.open(uploaded_file)
-    st.image(image, caption='Uploaded MRI Image', use_column_width=True)
+    st.image(image, caption='Uploaded MRI Image', use_container_width=True)
     
     # Preprocess the image and predict
     preprocessed_image = preprocess_image(image)
